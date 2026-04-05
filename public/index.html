@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Scanner</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="topbar__brand">
+        <span class="topbar__icon">🛡️</span>
+        <h1 class="topbar__title">Network Scanner</h1>
+      </div>
+      <div class="topbar__badges">
+        <div class="badge" id="badgeNmap">
+          <span class="badge__dot" id="nmapDot"></span>
+          <span id="nmapLabel">Nmap</span>
+        </div>
+        <div class="badge" id="badgeNetwork">
+          <span class="badge__dot" id="networkDot"></span>
+          <span id="networkLabel">Network</span>
+        </div>
+        <div class="badge" id="badgeWs">
+          <span class="badge__dot" id="wsDot"></span>
+          <span id="wsLabel">WS</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="app__body">
+
+      <aside class="sidebar">
+        <div class="sidebar__controls">
+          <div class="ctrl-row">
+            <span class="ctrl-label">Subnet</span>
+            <span class="ctrl-value" id="subnetDisplay">Detecting...</span>
+          </div>
+          <div class="ctrl-row ctrl-row--actions">
+            <div class="scan-type-toggle">
+              <button class="scan-type-btn scan-type-btn--active" data-type="quick">⚡ Quick</button>
+              <button class="scan-type-btn" data-type="full">🛡️ Full</button>
+            </div>
+            <button class="btn-scan" id="btnScan" disabled>
+              <span id="btnIcon">⚡</span>
+              <span id="btnLabel">Scan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar__progress" id="progressSection">
+          <div class="progress-bar">
+            <div class="progress-bar__fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressPhase"></div>
+        </div>
+
+        <div class="sidebar__list-header">
+          <span>Devices</span>
+          <span class="count-badge" id="deviceCount">0</span>
+        </div>
+        <div class="sidebar__list" id="deviceList"></div>
+      </aside>
+
+      <main class="main">
+        <div class="error-banner" id="errorBanner">
+          <span class="error-banner__icon">⚠️</span>
+          <div class="error-banner__content">
+            <div class="error-banner__title" id="errorTitle">Error</div>
+            <div class="error-banner__message" id="errorMessage"></div>
+          </div>
+          <button class="error-banner__close" id="errorClose">×</button>
+        </div>
+
+        <div class="main__empty" id="mainEmpty">
+          <div class="empty-icon">📡</div>
+          <div class="empty-title">Ready to scan your network</div>
+          <div class="empty-sub">Click "Scan" to discover devices and check for vulnerabilities</div>
+        </div>
+
+        <div class="main__overview" id="mainOverview">
+          <div class="overview__stats">
+            <div class="stat">
+              <span class="stat__value" id="statHosts">0</span>
+              <span class="stat__label">Hosts</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" id="statPorts">0</span>
+              <span class="stat__label">Open Ports</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" id="statVulns">0</span>
+              <span class="stat__label">Vulnerabilities</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" id="statDuration">0s</span>
+              <span class="stat__label">Duration</span>
+            </div>
+          </div>
+          <div class="overview__log">
+            <div class="log-title">Activity Log</div>
+            <div class="scan-log" id="scanLog"></div>
+          </div>
+        </div>
+
+        <div class="main__detail" id="detailPanel">
+          <div class="detail__header" id="detailHeader"></div>
+          <div class="detail__tabs" id="detailTabs">
+            <button class="tab tab--active" data-tab="overview">Overview</button>
+            <button class="tab" data-tab="ports">Ports</button>
+            <button class="tab" data-tab="vulns">Vulnerabilities</button>
+            <button class="tab tab--ai" data-tab="ai">✨ AI Analysis</button>
+          </div>
+          <div class="detail__content" id="detailContent"></div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
